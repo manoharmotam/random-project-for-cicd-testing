@@ -8,4 +8,4 @@ controller.pub
 *tfplan*
 *.hcl*
 /*.hcl*
-
+**/.terraform/*
