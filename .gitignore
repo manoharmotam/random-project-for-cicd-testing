@@ -7,3 +7,5 @@ controller.pub
 *.plan
 *tfplan*
 *.hcl*
+/*.hcl*
+
