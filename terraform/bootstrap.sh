@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-dnf update -y
-dnf install python3-pip -y
+sudo dnf update -y
+sudo dnf install python3-pip -y
 
 python3 -m pip install ansible boto3 botocore
 
