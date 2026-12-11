@@ -31,6 +31,8 @@ resource "aws_instance" "ansible-controller" {
   user_data_replace_on_change = true
   user_data = file("${path.module}/bootstrap.sh")
 
+  iam_instance_profile = aws_iam_instance_profile.ansible_controller.name
+
   tags = merge(local.tags, {
     Name = "ansible-controller",
     Role = "ansible-controller"
