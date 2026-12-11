@@ -22,5 +22,5 @@ variable "agent-instance_type" {
 }
 
 variable "user" {
-  
+
 }
