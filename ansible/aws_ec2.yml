@@ -1,0 +1,18 @@
+plugin: amazon.aws.aws_ec2
+regions:
+- us-east-1
+
+filters:
+  instance-state-name: [ running ]
+
+keyed_groups:
+- key: tags.Role
+  separator: ""
+- key: placement.region
+  separator: ""
+
+groups:
+ jenkins_servers: "'Jenkins' in (tags.Role | default('')) or 'Jenkins' in (tags.Name | default(''))"
+
+hostnames:
+- private-ip-address
