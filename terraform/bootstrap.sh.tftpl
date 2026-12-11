@@ -5,7 +5,7 @@ set -euo pipefail
 dnf update -y
 dnf install python3-pip -y
 
-python3 -m pip install ansible
+python3 -m pip install ansible boto3 botocore
 
 cd /home/ec2-user/
 git clone https://github.com/manoharmotam/random-project-for-cicd-testing.git

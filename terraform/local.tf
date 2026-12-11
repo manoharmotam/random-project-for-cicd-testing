@@ -7,4 +7,6 @@ locals {
   amiId = data.aws_ami.amazon_linux.id
 
   MyIP = ["${chomp(data.http.my-ip.response_body)}/32"]
+
+  iam_policy_arn = data.aws_iam_policy.admin_policy.arn
 }

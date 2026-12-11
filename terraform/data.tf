@@ -16,3 +16,7 @@ data "aws_ami" "amazon_linux" {
     values = ["hvm"]
   }
 }
+
+data "aws_iam_policy" "admin_policy" {
+  arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+}
