@@ -28,6 +28,8 @@ resource "aws_instance" "ansible-controller" {
   vpc_security_group_ids = [aws_security_group.project-sg.id]
   subnet_id              = aws_subnet.public-subnet-1.id
   key_name               = aws_key_pair.cicd.key_name
+  user_data_replace_on_change = true
+  user_data = file("${path.module}/bootstrap.sh")
 
   tags = merge(local.tags, {
     Name = "ansible-controller",
