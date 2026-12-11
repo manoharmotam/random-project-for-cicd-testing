@@ -5,6 +5,8 @@ set -euo pipefail
 sudo dnf update -y
 sudo dnf install python3-pip python3-boto3 ansible-core git -y
 
+ansible-galaxy collection install amazon.aws
+
 # python3 -m pip install ansible boto3 botocore
 
 cd /home/ec2-user/
