@@ -6,4 +6,6 @@ terraform.tfvars
 controller.pub
 *.plan
 *tfplan*
-**/.terraform/*
+*.hcl*
+/*.hcl*
+
