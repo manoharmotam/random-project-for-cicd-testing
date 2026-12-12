@@ -24,14 +24,14 @@ ansible-inventory -i aws_ec2.yml --graph
 sudo -u ec2-user mkdir -p /home/ec2-user/.ssh
 sudo -u ec2-user chmod 700 /home/ec2-user/.ssh
 sudo -u ec2-user ssh-keygen -t ed25519 -f /home/ec2-user/.ssh/controller -C ansible-controller -N ""
-sudo -u ec2-user ssh-add /home/ec2-user/.ssh/controller
+sudo -u ec2-user bash -c 'eval "$(ssh-agent -s)" && ssh-add /home/ec2-user/.ssh/controller'
 
-cat /home/ec2-user/.ssh/controller >> /home/ec2-user/.ssh/authorized_keys
 
-# eval "$(ssh-ssh-agent -s)"
-# ssh-add /home/ec2-user/.ssh/controller
+cat /home/ec2-user/.ssh/controller.pub >> /home/ec2-user/.ssh/authorized_keys
 
 cat << 'EOF' > /home/ec2-user/.ssh/tester-day-1212-key.pem
 ${file_content}
 EOF
+
+
 
