@@ -50,3 +50,5 @@ until sudo -u ec2-user ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/de
 done
 
 %{ endfor ~}
+
+rm -f /home/ec2-user/.ssh/tester-day-1212-key.pem
