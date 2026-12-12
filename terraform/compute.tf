@@ -29,7 +29,9 @@ resource "aws_instance" "ansible-controller" {
   subnet_id              = aws_subnet.public-subnet-1.id
   key_name               = aws_key_pair.cicd.key_name
   user_data_replace_on_change = true
-  user_data = file("${path.module}/bootstrap.sh")
+  user_data = templatefile("${path.module}/bootstrap.tftpl", {
+    file_content = file("${path.module}/${var.project-name}-${var.project-id}-key.pem")
+  })
 
   iam_instance_profile = aws_iam_instance_profile.ansible_controller.name
 

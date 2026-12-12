@@ -25,3 +25,8 @@ sudo -u ec2-user mkdir -p /home/ec2-user/.ssh
 sudo -u ec2-user chmod 700 /home/ec2-user/.ssh
 sudo -u ec2-user ssh-keygen -t ed25519 -f /home/ec2-user/.ssh/controller -C ansible-controller -N ""
 sudo -u ec2-user ssh-add /home/ec2-user/.ssh/controller
+
+eval "$(ssh-ssh-agent -s)"
+ssh-add /home/ec2-user/.ssh/controller
+
+
