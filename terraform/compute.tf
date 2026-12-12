@@ -30,6 +30,7 @@ resource "aws_instance" "ansible-controller" {
   key_name               = aws_key_pair.cicd.key_name
   user_data_replace_on_change = true
   user_data = templatefile("${path.module}/bootstrap.sh.tftpl", {
+    jenkins_ips = [ aws_instance.jenkins-master.private_ip, aws_instance.jenkins-agent.private_ip ]
     file_content = file("${path.module}/${var.project-name}-${var.project-id}-key.pem")
   })
 

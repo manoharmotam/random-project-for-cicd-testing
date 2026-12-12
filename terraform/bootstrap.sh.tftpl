@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+
 set -euo pipefail
 
 #update repo's and install the ansible and it's dependencies
@@ -26,12 +27,26 @@ sudo -u ec2-user chmod 700 /home/ec2-user/.ssh
 sudo -u ec2-user ssh-keygen -t ed25519 -f /home/ec2-user/.ssh/controller -C ansible-controller -N ""
 sudo -u ec2-user bash -c 'eval "$(ssh-agent -s)" && ssh-add /home/ec2-user/.ssh/controller'
 
+PUB_KEY=$(cat /home/ec2-user/.ssh/controller.pub)
 
-cat /home/ec2-user/.ssh/controller.pub >> /home/ec2-user/.ssh/authorized_keys
+echo "$PUB_KEY" >> /home/ec2-user/.ssh/authorized_keys
+
 
 cat << 'EOF' > /home/ec2-user/.ssh/tester-day-1212-key.pem
 ${file_content}
 EOF
 
+chown ec2-user:ec2-user /home/ec2-user/.ssh/tester-day-1212-key.pem
+chmod 600 /home/ec2-user/.ssh/tester-day-1212-key.pem
 
+%{ for ip in jenkins_ips ~}
 
+echo "Configuring SSH access on ${ip}"
+
+until sudo -u ec2-user ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+    -i /home/ec2-user/.ssh/tester-day-1212-key.pem ec2-user@${ip} \
+    "umask 077; mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys && grep -qxF '$PUB_KEY' ~/.ssh/authorized_keys || echo '$PUB_KEY' >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys && hostname -I"; do
+    sleep 2
+done
+
+%{ endfor ~}
