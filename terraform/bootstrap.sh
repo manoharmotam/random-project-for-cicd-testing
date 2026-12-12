@@ -7,7 +7,7 @@ dnf update -y
 dnf install python3-pip python3-boto3 ansible-core git -y
 
 #install the amazon galaxy collection
-ansible-galaxy collection install amazon.aws
+sudo -u ec2-user ansible-galaxy collection install amazon.aws
 
 #copy and move into the git repository folder
 cd /home/ec2-user/
