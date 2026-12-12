@@ -4,8 +4,8 @@
   become: true
   gather_facts: true
 
-  vars:
-  pre-tasks:
+  # vars:
+  pre_tasks:
   - name: Check the OS requirements.
     ansible_builtin.assert:
       that:
@@ -13,3 +13,7 @@
       - ansible_distribution_major_version ==  "2023"
       - ansible_architecture == "x86_64"
       fail_msg: "Stop!! This server does not run on Latest Amaon ami. Required version: Amazon AMI-2023"
+
+  # tasks:
+  # - name: "Hello world"
+  #   debug:
