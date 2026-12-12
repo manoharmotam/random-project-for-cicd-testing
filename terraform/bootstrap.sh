@@ -7,13 +7,16 @@ dnf update -y
 dnf install python3-pip python3-boto3 ansible-core git -y
 
 #install the amazon galaxy collection
-sudo -u ec2-user ansible-galaxy collection install amazon.aws
+mkdir -p /usr/share/ansible/collections
+ansible-galaxy collection install amazon.aws -p /usr/share/ansible/collections
+
 
 #copy and move into the git repository folder
 cd /home/ec2-user/
 git clone https://github.com/manoharmotam/random-project-for-cicd-testing.git
 cd random-project-for-cicd-testing/ansible
 
+sleep 5
 #ensuring the jenkins inventory is detected and displayed
 ansible-inventory -i aws_ec2.yml --graph
 
