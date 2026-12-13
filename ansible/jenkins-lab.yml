@@ -20,9 +20,21 @@
       name: 
       - java-21-amazon-corretto-devel
       - git
+      - fontconfig
       state: present
   - name: "Installing maven on Jenkins agent server"
     ansible.builtin.dnf:
       name: maven
       state: present  
     when: inventory_hostname in groups['Jenkins_agent']
+  - name: Read java tool paths
+    command:
+      argv:
+      - readlink
+      - -f
+      - "/usr/bin/{{ item }}"
+    loop:
+    - java
+    - javac
+    register: java_tool_paths
+    changed_when: false
