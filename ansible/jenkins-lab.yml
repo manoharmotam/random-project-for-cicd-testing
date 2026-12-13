@@ -38,3 +38,6 @@
     - javac
     register: java_tool_paths
     changed_when: false
+  - name: display values
+    debug:
+      msg: "{{ java_tools_path }}"
