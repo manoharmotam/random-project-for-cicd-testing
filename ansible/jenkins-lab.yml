@@ -5,7 +5,7 @@
   gather_facts: true
 
   vars:
-  - java_home: /usr/lib/jvm/java-21-amazon-corretto.x86_64
+    java_home: /usr/lib/jvm/java-21-amazon-corretto.x86_64
   pre_tasks:
   - name: Check the OS requirements.
     ansible.builtin.assert:
