@@ -1,0 +1,36 @@
+---
+- name: Setting up docker lab for jenkins
+  hosts: all
+  become: true
+  gather_facts: true
+
+  vars:
+    lab_user: ec2-user
+
+  pre-tasks:
+  - name: checkng the OS build
+    ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Amazon"
+      - ansible_distribution_major_version ==  "2023"
+      - ansible_architecture == "x86_64"
+    fail_msg: "Stop!! This server does not run on Latest Amaon ami. Required version: Amazon AMI-2023"
+  tasks:
+  - name: Install Docker and Install
+    ansible.builtin.dnf:
+      name:
+      - docker
+      - curl-minimal
+      state: present
+
+  - name: Start Docker
+    ansible.builtin.systemd_service:
+      name: docker
+      enabled: true
+      state: started
+  
+  - name: Allow dedicated user for managing Docker
+    ansible.builtin.user:
+      name: "{{ lab_user }}"
+      groups: docker
+      append: true
