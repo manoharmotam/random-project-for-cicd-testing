@@ -40,17 +40,17 @@
     register: java_tools_path
     changed_when: false
 
-  - name: Selecting Java 21 for runtime and Compiler
-    command:
+  - name: Select Java 21 for runtime and compiler
+    ansible.builtin.command:
       argv:
-      - /usr/sbin/alternatives
-      - --set
-      - "{{ item.item }}"
-      - "{{ java_home }}/bin/{{ item.item }}"
-      loop: "{{ java_tools_path.results }}"
-      loop_control: 
-        label: "{{ item.item }}"
-      when: item.stdout != java_home ~ '/bin/' ~ item.item
+        - /usr/sbin/alternatives
+        - --set
+        - "{{ item.item }}"
+        - "{{ java_home }}/bin/{{ item.item }}"
+    loop: "{{ java_tool_paths.results }}"
+    loop_control:
+      label: "{{ item.item }}"
+    when: item.stdout != java_home ~ '/bin/' ~ item.item
 
   - name: Install and start jenkins on the master only
     when: inventory_hostname in groups['Jenkins_master']
