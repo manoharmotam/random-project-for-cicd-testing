@@ -36,7 +36,7 @@
     loop:
     - java
     - javac
-    register: java_tool_paths
+    register: java_tools_path
     changed_when: false
   - name: display values
     debug:
