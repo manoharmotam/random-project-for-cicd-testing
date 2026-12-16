@@ -47,7 +47,7 @@
         - --set
         - "{{ item.item }}"
         - "{{ java_home }}/bin/{{ item.item }}"
-    loop: "{{ java_tool_paths.results }}"
+    loop: "{{ java_tools_path.results }}"
     loop_control:
       label: "{{ item.item }}"
     when: item.stdout != java_home ~ '/bin/' ~ item.item
