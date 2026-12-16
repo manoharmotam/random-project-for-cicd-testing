@@ -1,20 +1,20 @@
 ---
 - name: Setting up docker lab for jenkins
-  hosts: all
+  hosts: Jenkins_agent
   become: true
   gather_facts: true
 
   vars:
     lab_user: ec2-user
 
-  pre-tasks:
+  pre_tasks:
   - name: checkng the OS build
     ansible.builtin.assert:
-    that:
+      that:
       - ansible_distribution == "Amazon"
       - ansible_distribution_major_version ==  "2023"
       - ansible_architecture == "x86_64"
-    fail_msg: "Stop!! This server does not run on Latest Amaon ami. Required version: Amazon AMI-2023"
+      fail_msg: "Stop!! This server does not run on Latest Amaon ami. Required version: Amazon AMI-2023"
   tasks:
   - name: Install Docker and Install
     ansible.builtin.dnf:
