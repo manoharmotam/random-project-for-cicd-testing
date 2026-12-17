@@ -79,8 +79,8 @@
         name: jenkins
         state: present
 
-    - name: Enable and start Jenkins
-      ansible.builtin.systemd_service:
-        name: jenkins
-        daemon_reload: true
-        enabled: true
+  - name: Enable and start Jenkins
+    ansible.builtin.systemd_service:
+      name: jenkins
+      daemon_reload: true
+      enabled: true

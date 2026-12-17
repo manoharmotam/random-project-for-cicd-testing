@@ -23,7 +23,7 @@ resource "aws_security_group" "project-sg" {
     protocol        = "TCP"
     from_port       = 8080
     to_port         = 8080
-    cidr_blocks = local.MyIP
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   ingress {

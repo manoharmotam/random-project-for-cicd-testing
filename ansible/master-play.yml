@@ -1,0 +1,6 @@
+---
+- name: Run Jenkins-Lab playbook
+  ansible.builtin.import_playbook: jenkins-lab.yml
+
+- name: Run agent-tool setup Playbook
+  ansible.builtin.import_playbook: docker-agent-tool.yml
